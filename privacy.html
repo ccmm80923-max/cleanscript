@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CleanScript by NeatBoxLabs</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 72px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0 0 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .highlight {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      margin: 20px 0;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: #64748b;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 26px 20px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">NeatBoxLabs · Privacy First</span>
+    <h1>Privacy Policy for CleanScript</h1>
+    <p class="meta"><strong>Effective Date:</strong> December 2026 &nbsp;·&nbsp; <strong>Developer:</strong> NeatBoxLabs</p>
+
+    <div class="highlight">
+      <strong>Short Version:</strong> CleanScript runs <strong>100% locally inside your browser</strong>.
+      We do not operate any backend servers, do not require an account or login, do not run analytics or telemetry,
+      and do not collect, transmit, or sell any personal or browsing data.
+    </div>
+
+    <h2>1. Zero Data Collection</h2>
+    <p>
+      CleanScript does <strong>not</strong> collect, log, transmit, share, or sell any user information. Specifically:
+    </p>
+    <ul>
+      <li>No personal information (name, email address, account credentials, or IP address) is collected.</li>
+      <li>No browsing history, watched video URLs, extracted transcripts, or collected comments ever leave your device.</li>
+      <li>No third-party analytics, crash reporters, advertising SDKs, or tracking pixels are included in the extension.</li>
+    </ul>
+
+    <h2>2. 100% Local Processing</h2>
+    <p>
+      All CleanScript features — including reading YouTube caption tracks, merging paragraphs, collecting comments on the
+      currently open YouTube watch page, filtering comments, and generating Markdown/CSV/TXT exports — execute strictly
+      within your local browser environment. Any file you export is generated locally in memory and saved directly to your computer.
+    </p>
+
+    <h2>3. Local Browser Storage</h2>
+    <p>
+      CleanScript uses Chrome / Edge <code>chrome.storage.local</code> solely to save your local preferences on your own device:
+    </p>
+    <ul>
+      <li>Selected interface language (English, Simplified Chinese, Traditional Chinese, Japanese, or Korean)</li>
+      <li>Display and filter preferences (such as timestamp toggle and minimum likes filter)</li>
+      <li>Local Pro license activation status</li>
+    </ul>
+    <p>
+      This data stays exclusively on your device and can be cleared at any time by removing the extension or clearing extension storage.
+    </p>
+
+    <h2>4. Minimal Permissions Justification</h2>
+    <p>CleanScript follows the principle of least privilege and requests only two permissions:</p>
+    <ul>
+      <li><code>storage</code> — Used only to persist your UI preferences and local Pro activation state.</li>
+      <li><code>https://www.youtube.com/*</code> — Used solely to render the CleanScript panel on YouTube watch pages and read captions/comments from the YouTube page you are actively viewing.</li>
+    </ul>
+
+    <h2>5. External Links</h2>
+    <p>
+      If you choose to click the optional "Upgrade to Pro" button, your browser will open our product checkout page
+      in a new tab. That action is completely user-initiated and governed by the privacy policy of the checkout provider.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      If we make material changes to this Privacy Policy in a future release, we will update the effective date at the top
+      of this page before publishing the update to the Chrome Web Store or Microsoft Edge Add-ons store.
+    </p>
+
+    <h2>7. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy or CleanScript, please contact NeatBoxLabs at
+      <a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a>.
+    </p>
+
+    <footer>
+      &copy; NeatBoxLabs. CleanScript is an independent productivity tool and is not affiliated with or endorsed by YouTube or Google LLC.
+    </footer>
+  </main>
+</body>
+</html>
