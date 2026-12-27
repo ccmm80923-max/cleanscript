@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export YouTube Comments to CSV &amp; Markdown (Min Likes Filter &amp; Anti-Spam) — CleanScript</title>
+  <meta name="description" content="Export YouTube comments locally to Excel-ready CSV (UTF-8 BOM) or Markdown. Collect 30 comments free, or unlock unlimited collection, Min Likes filtering, deduplication, and spam-link removal with CleanScript Pro." />
+  <link rel="canonical" href="https://cleanscript.neatboxlabs.com/export-youtube-comments/" />
+  <link rel="alternate" hreflang="en" href="https://cleanscript.neatboxlabs.com/export-youtube-comments/" />
+  <link rel="alternate" hreflang="x-default" href="https://cleanscript.neatboxlabs.com/export-youtube-comments/" />
+
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png" />
+  <link rel="apple-touch-icon" href="/assets/icon128.png" />
+  <meta name="theme-color" content="#0a101f" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CleanScript by NeatBoxLabs" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Export YouTube Comments to CSV &amp; Markdown — CleanScript" />
+  <meta property="og:description" content="Collect YouTube comments locally with Stop &amp; Keep, filter by minimum likes, deduplicate and block spam links, and export CSV or Markdown." />
+  <meta property="og:url" content="https://cleanscript.neatboxlabs.com/export-youtube-comments/" />
+  <meta property="og:image" content="https://cleanscript.neatboxlabs.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CleanScript YouTube comment exporter showing Min Likes filtering, anti-spam filter, and CSV/Markdown export" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Export YouTube Comments to CSV &amp; Markdown | CleanScript" />
+  <meta name="twitter:description" content="100% local YouTube comment collector with Min Likes filtering, deduplication, anti-spam links, and Excel-ready CSV/Markdown export." />
+  <meta name="twitter:image" content="https://cleanscript.neatboxlabs.com/assets/og-image.png" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CleanScript",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+        "browserRequirements": "Google Chrome, Microsoft Edge, or Chromium-based browsers",
+        "url": "https://cleanscript.neatboxlabs.com/export-youtube-comments/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc",
+        "installUrl": [
+          "https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc",
+          "https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje"
+        ],
+        "image": "https://cleanscript.neatboxlabs.com/assets/og-image.png",
+        "screenshot": "https://cleanscript.neatboxlabs.com/assets/03-comments.webp",
+        "description": "100% local Chrome and Edge extension to collect YouTube comments with Stop & Keep, filter by minimum likes, deduplicate and filter spam links, and export to CSV or Markdown.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free tier collects up to 30 comments per video; Pro unlocks unlimited collection, Min Likes filters, deduplication, spam-link removal, and CSV/Markdown export."
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "NeatBoxLabs",
+          "url": "https://neatboxlabs.com/",
+          "email": "support@neatboxlabs.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I export YouTube comments to CSV for Excel or Google Sheets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the YouTube video, press Alt + S to launch CleanScript, open the Comments tab, and click Collect Comments. With CleanScript Pro, click CSV to download a UTF-8 BOM .csv file that opens cleanly in Microsoft Excel and Google Sheets without broken characters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I stop collecting comments early on a huge video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CleanScript includes a Stop & Keep control. Clicking Stop & Keep halts fetching immediately while keeping every comment already gathered so you can filter, copy, or export them without losing work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I filter out low-effort comments, duplicates, and spam links?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the Comments tab, Pro users can set a Min Likes threshold (presets 0, 10+, 50+, 100+ or any custom number) and enable Deduplicate & filter spam links to strip repeated messages and promotional URLs before exporting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does CleanScript require a YouTube API key or Google account login?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. CleanScript collects comments locally from the YouTube watch page currently open in your browser. No API keys, OAuth sign-ins, or external servers are required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/icon128.png" width="30" height="30" alt="CleanScript icon" />
+        <span class="brand-name">CleanScript</span>
+        <span class="brand-version">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/youtube-transcript-extractor/">Transcript</a>
+        <a href="/export-youtube-comments/" aria-current="page">Comments</a>
+        <a href="/#pricing">Free vs Pro</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <details class="lang-menu">
+          <summary class="lang-trigger" aria-label="Switch language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>EN</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-dropdown" role="menu">
+            <a href="/" role="menuitem"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+            <a href="/zh/youtube-subtitle-ai/" role="menuitem"><span>简体中文</span></a>
+            <a href="/zh-tw/youtube-subtitle-ai/" role="menuitem"><span>繁體中文</span></a>
+            <a href="/ja/youtube-transcript-ai/" role="menuitem"><span>日本語</span></a>
+            <a href="/ko/youtube-transcript-ai/" role="menuitem"><span>한국어</span></a>
+          </div>
+        </details>
+        <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-accent"><span class="pill-dot" aria-hidden="true"></span>CSV &amp; Markdown Export</span>
+            <span class="pill">Min Likes Filter</span>
+            <span class="pill">Anti-Spam</span>
+          </div>
+
+          <h1>Export YouTube <span class="accent">Comments</span> to CSV or Markdown Locally</h1>
+
+          <p class="hero-lead">
+            Turn noisy YouTube comment sections into high-signal audience research. Collect comments locally with instant <strong>Stop &amp; Keep</strong>, filter by minimum likes, remove duplicates and spam links, and export clean <code>.csv</code> or <code>.md</code> files without an API key.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Get for Microsoft Edge</a>
+          </div>
+
+          <p class="compat-note">
+            <span>Free: up to 30 comments per video · Pro: unlimited + filters + CSV/MD</span>
+            <span>·</span>
+            <span>Shortcut: <kbd>Alt + S</kbd></span>
+          </p>
+        </div>
+
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-frame">
+            <img src="/assets/03-comments.webp" width="1280" height="800" alt="CleanScript Comments tab running on YouTube showing Min Likes filter presets, deduplicate and spam link filter checkbox, and CSV/MD export buttons" />
+          </div>
+          <figcaption class="shot-body">
+            <div class="shot-meta">
+              <h3>Comments Collector Panel</h3>
+              <span class="plan-badge pro">Free + Pro</span>
+            </div>
+            <p>Filter high-value feedback in real time and export straight to Excel-compatible UTF-8 CSV or structured Markdown.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Quality Filter Capabilities -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Signal over noise</span>
+          <h2 class="section-title">Clean your YouTube comment dataset before exporting</h2>
+          <p class="section-desc">Most comment scrapers dump thousands of spam replies and "First!" comments into a raw file. CleanScript filters them locally right before you copy or download.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">01</span>
+            <h3>Min Likes Threshold <span class="plan-badge pro" style="margin-left:6px;">PRO</span></h3>
+            <p>Use quick presets (<code>0</code>, <code>10+</code>, <code>50+</code>, <code>100+</code>) or type any custom like threshold to surface comments the community actually upvoted.</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">02</span>
+            <h3>Deduplicate &amp; Spam-Link Filter <span class="plan-badge pro" style="margin-left:6px;">PRO</span></h3>
+            <p>Strip copy-pasted bot replies and promotional URLs automatically so your spreadsheet or AI prompt stays focused on genuine viewer insights.</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">03</span>
+            <h3>Instant Stop &amp; Keep</h3>
+            <p>Pause collection at any moment on massive 10,000-comment videos without losing a single comment already gathered in your browser.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Export Format Previews -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Export formats</span>
+          <h2 class="section-title">Ready for Excel, Google Sheets, Notion, and AI tools</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="sample-box">
+            <div class="sample-head">
+              <span>CSV Export (UTF-8 BOM · Excel-Ready)</span>
+              <span class="plan-badge pro">PRO</span>
+            </div>
+            <pre class="sample-pre">author,published_time,likes,comment
+"@xxvimilia","2 years ago",7400,"I love these math videos because the principle connects everything so cleanly."
+"@fk55chibi2","8 months ago",1400,"We should try that again and call it Theory Of Everything 2."
+"@sans_lazyskeleton","5 months ago",93,"The ramp demo made calculus of variations click immediately."</pre>
+          </div>
+
+          <div class="sample-box" style="border-color:var(--cs-accent-border);">
+            <div class="sample-head">
+              <span>Markdown Export (.md)</span>
+              <span class="plan-badge pro">PRO</span>
+            </div>
+            <pre class="sample-pre">## Top Audience Comments (Filtered: Min Likes &gt;= 50)
+
+- **@xxvimilia** (7.4K likes · 2 years ago):
+  I love these math videos because the principle connects everything so cleanly.
+- **@fk55chibi2** (1.4K likes · 8 months ago):
+  We should try that again and call it Theory Of Everything 2.
+- **@sans_lazyskeleton** (93 likes · 5 months ago):
+  The ramp demo made calculus of variations click immediately.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free vs Pro for Comments -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <div class="plan-header">
+              <h3>Free Comment Collection</h3>
+              <span class="plan-badge free">FREE</span>
+            </div>
+            <ul class="card-list">
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>Collect up to 30 top comments per video locally</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>Stop &amp; Keep without losing collected comments</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>One-click Copy comments to clipboard</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>Zero login, zero API key, zero tracking</span></li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Install Free on Chrome</a>
+              <a class="plan-alt-link" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Also on Microsoft Edge →</a>
+            </div>
+          </article>
+
+          <article class="card card-accent">
+            <div class="plan-header">
+              <h3>Pro Comment Export &amp; Filtering</h3>
+              <span class="plan-badge pro">PRO · ONE-TIME</span>
+            </div>
+            <p class="plan-tagline">Upgrade locally inside Chrome or Edge — no subscriptions or API keys.</p>
+            <ul class="card-list">
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>Unlimited local comment collection per video</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>Min Likes filter + Deduplicate &amp; spam-link filter</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>Download <code>.csv</code> (UTF-8 BOM) &amp; <code>.md</code> files</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>Bundle filtered comments + transcript into an <a href="/">AI Research Pack</a></span></li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Get CleanScript (Chrome)</a>
+              <a class="plan-alt-link" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Get for Edge →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Comments FAQ</span>
+          <h2 class="section-title">Questions about exporting YouTube comments</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How can I export YouTube comments to CSV for Excel or Google Sheets?</summary>
+            <div class="faq-answer">
+              <p>Open the YouTube video, press <kbd>Alt + S</kbd> to launch CleanScript, open the <strong>Comments</strong> tab, and click <strong>Collect Comments</strong>. With CleanScript Pro, click <strong>CSV</strong> to download a UTF-8 BOM <code>.csv</code> file that opens cleanly in Microsoft Excel and Google Sheets without broken characters.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if I stop collecting comments early on a huge video?</summary>
+            <div class="faq-answer">
+              <p>CleanScript includes a <strong>Stop &amp; Keep</strong> control. Clicking Stop &amp; Keep halts fetching immediately while keeping every comment already gathered so you can filter, copy, or export them without losing work.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I filter out low-effort comments, duplicates, and spam links?</summary>
+            <div class="faq-answer">
+              <p>In the Comments tab, Pro users can set a <strong>Min Likes</strong> threshold (presets <code>0</code>, <code>10+</code>, <code>50+</code>, <code>100+</code> or any custom number) and enable <strong>Deduplicate &amp; filter spam links</strong> to strip repeated messages and promotional URLs before exporting.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does CleanScript require a YouTube API key or Google account login?</summary>
+            <div class="faq-answer">
+              <p>No. CleanScript collects comments locally from the YouTube watch page currently open in your browser. No API keys, OAuth sign-ins, or external servers are required.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Export cleaner YouTube comment datasets in seconds</h2>
+            <p>Try 30 comments per video free today, or combine comments with <a href="/youtube-transcript-extractor/">clean transcripts</a> inside one AI Research Pack.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Get for Edge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img class="brand-icon" src="/assets/icon128.png" width="28" height="28" alt="CleanScript icon" />
+            <span class="brand-name">CleanScript</span>
+          </a>
+          <p class="footer-brand-desc">100% local YouTube transcript extractor, comment exporter, and AI Research Pack builder for Chrome &amp; Edge.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Install</h4>
+          <ul>
+            <li><a href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Chrome Web Store</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Microsoft Edge Add-ons</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Workflows &amp; Languages</h4>
+          <ul>
+            <li><a href="/">CleanScript Home</a></li>
+            <li><a href="/youtube-transcript-extractor/">YouTube Transcript Extractor</a></li>
+            <li><a href="/zh/youtube-subtitle-ai/">简体中文指南</a></li>
+            <li><a href="/zh-tw/youtube-subtitle-ai/">繁體中文指南</a></li>
+            <li><a href="/ja/youtube-transcript-ai/">日本語ガイド</a></li>
+            <li><a href="/ko/youtube-transcript-ai/">한국어 가이드</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>NeatBoxLabs</h4>
+          <ul>
+            <li><a href="https://neatboxlabs.com/" target="_blank" rel="noopener noreferrer">NeatBoxLabs Home</a></li>
+            <li><a href="https://quickblur.neatboxlabs.com/" target="_blank" rel="noopener noreferrer">QuickBlur — Screenshot Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; NeatBoxLabs · CleanScript v1.0.0. Not affiliated with YouTube or Google LLC.</span>
+        <span>Press <kbd>Alt + S</kbd> on YouTube · <a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Transcript Extractor (100% Local, Clean .txt, No Timestamps) — CleanScript</title>
+  <meta name="description" content="Free local YouTube transcript extractor for Chrome &amp; Edge. Remove timestamps or keep [mm:ss] markers, automatically merge broken captions into fluent paragraphs, and download clean .txt files with zero tracking." />
+  <link rel="canonical" href="https://cleanscript.neatboxlabs.com/youtube-transcript-extractor/" />
+  <link rel="alternate" hreflang="en" href="https://cleanscript.neatboxlabs.com/youtube-transcript-extractor/" />
+  <link rel="alternate" hreflang="x-default" href="https://cleanscript.neatboxlabs.com/youtube-transcript-extractor/" />
+
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png" />
+  <link rel="apple-touch-icon" href="/assets/icon128.png" />
+  <meta name="theme-color" content="#0a101f" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CleanScript by NeatBoxLabs" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="YouTube Transcript Extractor — Clean Paragraphs &amp; .txt Download | CleanScript" />
+  <meta property="og:description" content="Extract clean YouTube transcripts locally in Chrome &amp; Edge. Toggle [mm:ss] timestamps off, merge fragmented captions into readable paragraphs, and copy or download .txt." />
+  <meta property="og:url" content="https://cleanscript.neatboxlabs.com/youtube-transcript-extractor/" />
+  <meta property="og:image" content="https://cleanscript.neatboxlabs.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CleanScript YouTube transcript extractor interface showing clean paragraphs and Download .txt button" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="YouTube Transcript Extractor — Clean .txt Without Timestamps | CleanScript" />
+  <meta name="twitter:description" content="100% local Chrome &amp; Edge extension that merges fragmented YouTube captions into fluent paragraphs and exports clean .txt files." />
+  <meta name="twitter:image" content="https://cleanscript.neatboxlabs.com/assets/og-image.png" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CleanScript",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+        "browserRequirements": "Google Chrome, Microsoft Edge, or Chromium-based browsers",
+        "url": "https://cleanscript.neatboxlabs.com/youtube-transcript-extractor/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc",
+        "installUrl": [
+          "https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc",
+          "https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje"
+        ],
+        "image": "https://cleanscript.neatboxlabs.com/assets/og-image.png",
+        "screenshot": "https://cleanscript.neatboxlabs.com/assets/02-transcript.webp",
+        "description": "Free 100% local YouTube transcript extractor for Chrome and Edge. Merges broken captions into readable paragraphs, toggles timestamps, and exports clean .txt files with zero tracking.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "NeatBoxLabs",
+          "url": "https://neatboxlabs.com/",
+          "email": "support@neatboxlabs.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download a YouTube transcript without timestamps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install CleanScript on Chrome or Edge, open any YouTube video, press Alt + S, leave the 'Keep [mm:ss] timestamps' checkbox unchecked, and click Copy Text or Download .txt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on auto-generated YouTube captions as well as manual subtitles?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. CleanScript detects both manual caption tracks and auto-generated YouTube captions, letting you switch tracks from a dropdown and merge choppy cues into readable paragraphs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is CleanScript's YouTube transcript extractor free and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clean transcript extraction, timestamp toggling, one-click copying, and .txt downloads are completely free and run 100% locally in your browser with zero tracking or external servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use a local browser extension instead of an online YouTube transcript website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Online transcript sites require pasting URLs into third-party servers, often hit rate limits, and frequently log your viewing history. CleanScript reads captions directly from the YouTube tab you already have open, with instant Alt + S access and zero server hops."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/icon128.png" width="30" height="30" alt="CleanScript icon" />
+        <span class="brand-name">CleanScript</span>
+        <span class="brand-version">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/youtube-transcript-extractor/" aria-current="page">Transcript</a>
+        <a href="/export-youtube-comments/">Comments</a>
+        <a href="/#pricing">Free vs Pro</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <details class="lang-menu">
+          <summary class="lang-trigger" aria-label="Switch language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>EN</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-dropdown" role="menu">
+            <a href="/" role="menuitem"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></a>
+            <a href="/zh/youtube-subtitle-ai/" role="menuitem"><span>简体中文</span></a>
+            <a href="/zh-tw/youtube-subtitle-ai/" role="menuitem"><span>繁體中文</span></a>
+            <a href="/ja/youtube-transcript-ai/" role="menuitem"><span>日本語</span></a>
+            <a href="/ko/youtube-transcript-ai/" role="menuitem"><span>한국어</span></a>
+          </div>
+        </details>
+        <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-accent"><span class="pill-dot" aria-hidden="true"></span>Free · 100% Local</span>
+            <span class="pill">No Timestamps Option</span>
+            <span class="pill">.txt Export</span>
+          </div>
+
+          <h1>YouTube <span class="accent">Transcript Extractor</span> Without Messy Line Breaks</h1>
+
+          <p class="hero-lead">
+            Stop copying jagged 4-word caption lines from YouTube's sidebar. CleanScript merges manual and auto-generated captions into fluent paragraphs right inside your browser, lets you remove or keep <code>[mm:ss]</code> timestamps, and exports clean <code>.txt</code> in one click.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Add to Chrome — Free</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Get for Microsoft Edge</a>
+          </div>
+
+          <p class="compat-note">
+            <span>Works on Chrome, Edge &amp; Chromium browsers</span>
+            <span>·</span>
+            <span>Open on any YouTube video with <kbd>Alt + S</kbd></span>
+          </p>
+        </div>
+
+        <figure class="shot-card" style="margin:0;">
+          <div class="shot-frame">
+            <img src="/assets/02-transcript.webp" width="1280" height="800" alt="CleanScript YouTube transcript extractor panel showing merged paragraphs, optional [mm:ss] timestamps checkbox, paragraph and word count, Copy Text, and Download .txt buttons" />
+          </div>
+          <figcaption class="shot-body">
+            <div class="shot-meta">
+              <h3>Clean Transcript Panel</h3>
+              <span class="plan-badge free">100% Free</span>
+            </div>
+            <p>Toggle timestamps on or off live, switch caption languages, and download clean <code>.txt</code> directly to your device.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Before vs After Example -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Clean output</span>
+          <h2 class="section-title">From fragmented YouTube captions to readable paragraphs</h2>
+          <p class="section-desc">YouTube's native transcript drawer breaks every sentence across dozens of timestamped fragments. CleanScript merges them into natural paragraphs ready for notes, docs, or LLM prompts.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="sample-box">
+            <div class="sample-head">
+              <span>Raw YouTube Transcript Sidebar</span>
+              <span style="color:var(--cs-text-muted);">Broken lines</span>
+            </div>
+            <pre class="sample-pre">0:00
+this is a video about a single
+0:02
+simple rule that underpins
+0:04
+all of physics every principle
+0:07
+from classical mechanics to
+0:09
+electromagnetism from quantum theory</pre>
+          </div>
+
+          <div class="sample-box" style="border-color:var(--cs-accent-border);">
+            <div class="sample-head">
+              <span>CleanScript Output (.txt / Clipboard)</span>
+              <span style="color:var(--cs-accent-text);">Fluent paragraphs</span>
+            </div>
+            <pre class="sample-pre">This is a video about a single simple rule that underpins all of physics, every principle, from classical mechanics to electromagnetism, from quantum theory to general relativity, right down to the ultimate constituents of matter, the fundamental particles.
+
+[Optional: enable "Keep [mm:ss] timestamps" whenever you need timecoded references.]</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Steps -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">3-second workflow</span>
+          <h2 class="section-title">How to extract a clean YouTube transcript locally</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3>Open any YouTube video</h3>
+            <p>Navigate to any <code>youtube.com/watch</code> page and press <kbd>Alt + S</kbd> (or click the bottom-right CleanScript button).</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3>Pick track &amp; timestamp mode</h3>
+            <p>Choose a manual or auto-generated caption track. Uncheck <strong>Keep [mm:ss] timestamps</strong> for pure reading text, or keep it checked for reference notes.</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3>Copy text or download .txt</h3>
+            <p>Click <strong>Copy Text</strong> to paste straight into Notion, Obsidian, or ChatGPT, or click <strong>Download .txt</strong> to save locally in memory.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Local Matters -->
+    <section class="section">
+      <div class="container">
+        <div class="privacy-box">
+          <div>
+            <span class="pill pill-accent" style="margin-bottom:10px;">Zero Tracking · No Third-Party Servers</span>
+            <h2>Why a 100% local transcript extractor beats web scrapers</h2>
+            <p>No copy-pasting URLs into ad-heavy websites, no IP blocks, and no server logs of what you watch. CleanScript processes captions strictly inside your browser using only <code>storage</code> and <code>youtube.com</code> access.</p>
+          </div>
+          <a class="btn btn-secondary" href="/privacy.html">Inspect Privacy Policy →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Transcript FAQ</span>
+          <h2 class="section-title">Common questions about extracting YouTube transcripts</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I download a YouTube transcript without timestamps?</summary>
+            <div class="faq-answer">
+              <p>Install CleanScript on Chrome or Edge, open any YouTube video, press <kbd>Alt + S</kbd>, leave the <strong>Keep [mm:ss] timestamps</strong> checkbox unchecked, and click <strong>Copy Text</strong> or <strong>Download .txt</strong>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it work on auto-generated YouTube captions as well as manual subtitles?</summary>
+            <div class="faq-answer">
+              <p>Yes. CleanScript detects both manual caption tracks and auto-generated YouTube captions, letting you switch tracks from a dropdown and merge choppy cues into readable paragraphs.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is CleanScript's YouTube transcript extractor free and private?</summary>
+            <div class="faq-answer">
+              <p>Yes. Clean transcript extraction, timestamp toggling, one-click copying, and <code>.txt</code> downloads are completely free and run 100% locally in your browser with zero tracking or external servers.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why use a local browser extension instead of an online YouTube transcript website?</summary>
+            <div class="faq-answer">
+              <p>Online transcript sites require pasting URLs into third-party servers, often hit rate limits, and frequently log your viewing history. CleanScript reads captions directly from the YouTube tab you already have open, with instant <kbd>Alt + S</kbd> access and zero server hops.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Ready for cleaner YouTube transcripts?</h2>
+            <p>Install CleanScript v1.0.0 free on Chrome or Microsoft Edge. Need audience insights too? Check out <a href="/export-youtube-comments/">YouTube comment export</a> or <a href="/">AI Research Packs</a>.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Add to Chrome</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Get for Edge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img class="brand-icon" src="/assets/icon128.png" width="28" height="28" alt="CleanScript icon" />
+            <span class="brand-name">CleanScript</span>
+          </a>
+          <p class="footer-brand-desc">100% local YouTube transcript extractor, comment exporter, and AI Research Pack builder for Chrome &amp; Edge.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Install</h4>
+          <ul>
+            <li><a href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Chrome Web Store</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Microsoft Edge Add-ons</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Workflows &amp; Languages</h4>
+          <ul>
+            <li><a href="/">CleanScript Home</a></li>
+            <li><a href="/export-youtube-comments/">Export YouTube Comments</a></li>
+            <li><a href="/zh/youtube-subtitle-ai/">简体中文指南</a></li>
+            <li><a href="/zh-tw/youtube-subtitle-ai/">繁體中文指南</a></li>
+            <li><a href="/ja/youtube-transcript-ai/">日本語ガイド</a></li>
+            <li><a href="/ko/youtube-transcript-ai/">한국어 가이드</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>NeatBoxLabs</h4>
+          <ul>
+            <li><a href="https://neatboxlabs.com/" target="_blank" rel="noopener noreferrer">NeatBoxLabs Home</a></li>
+            <li><a href="https://quickblur.neatboxlabs.com/" target="_blank" rel="noopener noreferrer">QuickBlur — Screenshot Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; NeatBoxLabs · CleanScript v1.0.0. Not affiliated with YouTube or Google LLC.</span>
+        <span>Press <kbd>Alt + S</kbd> on YouTube · <a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

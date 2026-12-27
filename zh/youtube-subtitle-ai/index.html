@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanScript — YouTube 字幕提取、评论导出 CSV 与 AI 研究包扩展（纯本地）</title>
+  <meta name="description" content="100% 纯本地运行的 Chrome / Edge 扩展：一键完成 YouTube 字幕提取（自动合并段落、可选去时间戳、下载 .txt）、YouTube 评论导出 CSV/Markdown（按赞筛选、去重防垃圾链接），并生成结构化 Markdown 喂给 ChatGPT、Gemini、Claude 与 NotebookLM。" />
+  <link rel="canonical" href="https://cleanscript.neatboxlabs.com/zh/youtube-subtitle-ai/" />
+  <link rel="alternate" hreflang="en" href="https://cleanscript.neatboxlabs.com/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://cleanscript.neatboxlabs.com/zh/youtube-subtitle-ai/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://cleanscript.neatboxlabs.com/zh-tw/youtube-subtitle-ai/" />
+  <link rel="alternate" hreflang="ja" href="https://cleanscript.neatboxlabs.com/ja/youtube-transcript-ai/" />
+  <link rel="alternate" hreflang="ko" href="https://cleanscript.neatboxlabs.com/ko/youtube-transcript-ai/" />
+  <link rel="alternate" hreflang="x-default" href="https://cleanscript.neatboxlabs.com/" />
+
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png" />
+  <link rel="apple-touch-icon" href="/assets/icon128.png" />
+  <meta name="theme-color" content="#0a101f" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CleanScript · NeatBoxLabs" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:title" content="CleanScript — YouTube 字幕提取、评论导出 CSV 与 AI 研究包" />
+  <meta property="og:description" content="纯本地无追踪的 Chrome / Edge 扩展：提取干净 YouTube 字幕、按点赞筛选导出评论 CSV/Markdown，一键整理喂给 ChatGPT、Gemini、Claude 与 NotebookLM。" />
+  <meta property="og:url" content="https://cleanscript.neatboxlabs.com/zh/youtube-subtitle-ai/" />
+  <meta property="og:image" content="https://cleanscript.neatboxlabs.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CleanScript Chrome 与 Edge 扩展深色界面，展示 YouTube 干净字幕提取与 AI 研究包" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CleanScript — YouTube 字幕提取、评论导出 CSV 与 AI 喂料研究包" />
+  <meta name="twitter:description" content="100% 本地运行、零追踪、免登录：一键整理 YouTube 字幕与高赞评论喂给 ChatGPT / Gemini / NotebookLM。" />
+  <meta name="twitter:image" content="https://cleanscript.neatboxlabs.com/assets/og-image.png" />
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CleanScript",
+        "alternateName": "CleanScript YouTube 字幕与评论提取扩展",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+        "browserRequirements": "Google Chrome、Microsoft Edge 及常见 Chromium 浏览器",
+        "url": "https://cleanscript.neatboxlabs.com/zh/youtube-subtitle-ai/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc",
+        "installUrl": [
+          "https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc",
+          "https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje"
+        ],
+        "image": "https://cleanscript.neatboxlabs.com/assets/og-image.png",
+        "screenshot": [
+          "https://cleanscript.neatboxlabs.com/assets/02-transcript.webp",
+          "https://cleanscript.neatboxlabs.com/assets/03-comments.webp",
+          "https://cleanscript.neatboxlabs.com/assets/04-research-pack.webp"
+        ],
+        "inLanguage": ["zh-Hans", "zh-Hant", "en", "ja", "ko"],
+        "description": "100% 本地运行的 Chrome / Edge 扩展，支持 YouTube 字幕提取与段落清洗、评论按点赞筛选并导出 CSV/Markdown，以及一键生成结构化 Markdown AI 研究包，直接喂给 ChatGPT、Gemini、Claude 或 NotebookLM。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "免费版完整提供干净字幕提取（复制/.txt 下载）与单视频最多 30 条评论；Pro 一次买断解锁无限评论采集、按赞筛选、去重防垃圾链接、CSV/Markdown 导出与完整 AI 研究包。"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "NeatBoxLabs",
+          "url": "https://neatboxlabs.com/",
+          "email": "support@neatboxlabs.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "如何把 YouTube 长视频字幕和评论一键喂给 ChatGPT、Gemini 或 NotebookLM？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "安装 CleanScript 后，打开任意 YouTube 视频页按 Alt + S 呼出面板：免费版可直接复制或下载清洗后的纯文本字幕（.txt）；Pro 版可在「AI 研究包」标签页一键复制或下载结构化 Markdown（含分析提示词头、视频元信息、干净字幕与高赞评论），直接粘贴或上传至 ChatGPT、Gemini、Claude 或 NotebookLM。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "导出 YouTube 评论为 CSV 时，用 Excel 打开会中文乱码吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。CleanScript Pro 导出的 .csv 文件自带 UTF-8 BOM 编码，使用 Windows 或 macOS 的 Microsoft Excel、WPS 与 Google Sheets 打开都能正常显示中文、日文、韩文与英文评论。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "CleanScript 会上传我的浏览记录或需要注册登录吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "完全不会。CleanScript 100% 在浏览器本地运行，没有后端服务器、没有统计追踪代码、不需要注册或登录任何账号，所有字幕清洗与评论导出都在你的本机完成。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免费版和 Pro 版有什么区别？Pro 是订阅制吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "免费版永久免费，包含完整干净字幕提取（支持人工与自动字幕、开关 [mm:ss] 时间戳、复制与下载 .txt）、单视频最多 30 条热门评论采集，以及 20% AI 研究包结构预览。Pro 为一次性买断，无月费订阅，解锁单视频无限评论采集、最低点赞筛选、自动去重与过滤垃圾链接、导出 CSV / Markdown 及完整 AI 研究包。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/zh/youtube-subtitle-ai/">
+        <img class="brand-icon" src="/assets/icon128.png" width="30" height="30" alt="CleanScript 图标" />
+        <span class="brand-name">CleanScript</span>
+        <span class="brand-version">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#workflow">核心功能</a>
+        <a href="#screenshots">界面实拍</a>
+        <a href="#pricing">免费 vs Pro</a>
+        <a href="#faq">常见问题</a>
+        <a href="/privacy.html">隐私政策</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <details class="lang-menu">
+          <summary class="lang-trigger" aria-label="切换网站语言">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>简中</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-dropdown" role="menu">
+            <a href="/" hreflang="en" role="menuitem"><span>English</span></a>
+            <a href="/zh/youtube-subtitle-ai/" hreflang="zh-Hans" aria-current="page" role="menuitem"><span>简体中文</span><span class="lang-check" aria-hidden="true">✓</span></a>
+            <a href="/zh-tw/youtube-subtitle-ai/" hreflang="zh-Hant" role="menuitem"><span>繁體中文</span></a>
+            <a href="/ja/youtube-transcript-ai/" hreflang="ja" role="menuitem"><span>日本語</span></a>
+            <a href="/ko/youtube-transcript-ai/" hreflang="ko" role="menuitem"><span>한국어</span></a>
+          </div>
+        </details>
+        <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">安装 Chrome 版</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + 中文三标签交互预览 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-accent"><span class="pill-dot" aria-hidden="true"></span>100% 本地运行 · 零追踪</span>
+            <span class="pill">Chrome &amp; Edge</span>
+            <span class="pill">NeatBoxLabs</span>
+          </div>
+
+          <h1>YouTube <span class="accent nowrap">字幕提取</span>、<span class="nowrap">评论导出 CSV</span> 与 <span class="nowrap">AI 研究包</span></h1>
+
+          <p class="hero-lead">
+            在 YouTube 视频页按 <kbd>Alt + S</kbd>，自动把零碎字幕合并为流畅段落（可选保留或去除 <code>[mm:ss]</code> 时间戳），按点赞数筛选导出评论 CSV / Markdown，并一键打包喂给 ChatGPT、Gemini、Claude 或 NotebookLM。
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
+              前往 Chrome 应用商店（免费）
+            </a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.5 15"/><path d="M12 12l6.5 7.5"/></svg>
+              前往 Microsoft Edge 商店
+            </a>
+          </div>
+
+          <p class="compat-note">
+            <span>支持 Chrome、Edge、Brave、Arc 等常见 Chromium 浏览器</span>
+            <span>·</span>
+            <span>内置简体中文 / 繁體中文 / English / 日本語 / 한국어</span>
+          </p>
+
+          <ul class="hero-points">
+            <li><span class="check-icon" aria-hidden="true">✓</span><span>无需登录、无外部服务器、<span class="nowrap">不收集任何数据</span></span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span>自动排版成段，一键复制或下载 .txt</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span>评论支持随时「停止并保留」，防丢失</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span>Excel 打开无乱码（UTF-8 BOM CSV）</span></li>
+          </ul>
+        </div>
+
+        <!-- 贴合插件中文界面的三标签演示 -->
+        <div class="demo-panel" data-demo-panel aria-label="CleanScript 中文界面交互预览">
+          <div class="demo-header">
+            <div class="demo-brand">
+              <img src="/assets/icon128.png" width="24" height="24" alt="CleanScript 图标" />
+              <span class="demo-brand-title">CleanScript</span>
+              <span class="plan-badge free">免费版</span>
+            </div>
+            <div class="demo-header-right">
+              <span class="demo-lang-pill">简体中文</span>
+              <kbd>Alt + S</kbd>
+            </div>
+          </div>
+
+          <div class="demo-video-strip">
+            <div class="demo-video-title">The Closest We've Come to a Theory of Everything</div>
+            <div class="demo-video-channel">Veritasium · YouTube 视频页</div>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="CleanScript 功能标签页">
+            <button type="button" class="demo-tab active" role="tab" id="zh-tab-transcript" aria-selected="true" aria-controls="zh-pane-transcript" data-tab="transcript">
+              干净字幕
+            </button>
+            <button type="button" class="demo-tab" role="tab" id="zh-tab-comments" aria-selected="false" aria-controls="zh-pane-comments" data-tab="comments" tabindex="-1">
+              评论采集
+            </button>
+            <button type="button" class="demo-tab" role="tab" id="zh-tab-pack" aria-selected="false" aria-controls="zh-pane-pack" data-tab="pack" tabindex="-1">
+              AI 研究包 <span class="demo-tab-pro">PRO</span>
+            </button>
+          </div>
+
+          <div class="demo-pane" role="tabpanel" id="zh-pane-transcript" aria-labelledby="zh-tab-transcript" data-pane="transcript">
+            <div class="demo-controls">
+              <div class="demo-select-mock">
+                <span>English (人工字幕)</span>
+                <span aria-hidden="true">▾</span>
+              </div>
+              <div class="demo-row">
+                <label class="demo-toggle">
+                  <input type="checkbox" checked data-action="toggle-ts" />
+                  <span>保留 [mm:ss] 时间戳</span>
+                </label>
+                <span class="demo-stats-pill">78 段 · 5,514 词</span>
+              </div>
+            </div>
+            <div class="demo-scroll" data-role="transcript-body">
+              <p class="demo-para"><span class="demo-ts">[00:00]</span>自动将 YouTube 零散断句的字幕合并为连贯可读的自然段落，适合做学习笔记或直接投喂给大模型总结。</p>
+              <p class="demo-para"><span class="demo-ts">[00:26]</span>点击上方「保留 [mm:ss] 时间戳」复选框，即可实时切换带时间码版本或纯文本版本，支持人工与自动生成字幕轨。</p>
+              <p class="demo-para"><span class="demo-ts">[00:46]</span>全程在浏览器本地内存完成清洗与导出，无需把视频链接提交给第三方网站，不限速也不留历史记录。</p>
+            </div>
+            <div class="demo-footer">
+              <span class="demo-btn primary">复制纯文本</span>
+              <span class="demo-btn">下载 .txt</span>
+            </div>
+          </div>
+
+          <div class="demo-pane" role="tabpanel" id="zh-pane-comments" aria-labelledby="zh-tab-comments" data-pane="comments" hidden>
+            <div class="demo-controls">
+              <div class="demo-row">
+                <span style="font-size:12px;color:var(--cs-text-secondary);font-weight:600;">最低点赞数 <span class="plan-badge pro" style="margin-left:4px;">PRO</span></span>
+                <div class="demo-chip-group" role="group" aria-label="按最低点赞数预览筛选">
+                  <button type="button" class="demo-chip active" data-min-likes="0">全部</button>
+                  <button type="button" class="demo-chip" data-min-likes="100">100+</button>
+                  <button type="button" class="demo-chip" data-min-likes="1000">1K+</button>
+                </div>
+              </div>
+              <div class="demo-row">
+                <span style="font-size:11.5px;color:var(--cs-text-muted);">✓ 自动去重并过滤垃圾链接</span>
+                <span class="demo-stats-pill" data-role="comment-count" data-template="显示 {shown} 条（示例）">显示 3 条（示例）</span>
+              </div>
+            </div>
+            <div class="demo-scroll">
+              <div class="demo-comment-card" data-likes="7400">
+                <div class="demo-comment-meta">
+                  <span class="demo-comment-author">@xxvimilia · 2 年前</span>
+                  <span class="demo-comment-likes">7.4K 赞</span>
+                </div>
+                <div class="demo-comment-text">I love these math videos because the principle of least action connects everything so cleanly.</div>
+              </div>
+              <div class="demo-comment-card" data-likes="1400">
+                <div class="demo-comment-meta">
+                  <span class="demo-comment-author">@fk55chibi2 · 8 个月前</span>
+                  <span class="demo-comment-likes">1.4K 赞</span>
+                </div>
+                <div class="demo-comment-text">We should try that again and call it… Theory Of Everything 2.</div>
+              </div>
+              <div class="demo-comment-card" data-likes="93">
+                <div class="demo-comment-meta">
+                  <span class="demo-comment-author">@sans_lazyskeleton · 5 个月前</span>
+                  <span class="demo-comment-likes">93 赞</span>
+                </div>
+                <div class="demo-comment-text">The brachistochrone ramp demo made the calculus of variations click immediately.</div>
+              </div>
+            </div>
+            <div class="demo-footer">
+              <span class="demo-btn primary">复制评论（免费 30 条 / Pro 无限）</span>
+              <span class="demo-btn">导出 .csv</span>
+              <span class="demo-btn">导出 .md</span>
+            </div>
+          </div>
+
+          <div class="demo-pane" role="tabpanel" id="zh-pane-pack" aria-labelledby="zh-tab-pack" data-pane="pack" hidden>
+            <div class="demo-controls">
+              <div style="font-size:12px;color:var(--cs-text-secondary);">一键组装结构化 Markdown，直接喂给 ChatGPT / Gemini / Claude / NotebookLM。</div>
+              <div class="demo-pack-pills">
+                <span class="demo-status-pill">清洗后字幕：就绪</span>
+                <span class="demo-status-pill">高价值评论 (30)</span>
+              </div>
+            </div>
+            <div class="demo-scroll">
+              <div class="demo-pack-box">
+                <div class="demo-pack-head">
+                  <span>Markdown 结构预览</span>
+                  <span style="color:var(--cs-accent-text);">完整研究包 (Pro)</span>
+                </div>
+                <pre class="demo-pack-code"># AI Video Research Pack (CleanScript)
+
+&gt; Prompt Header for ChatGPT / Gemini / NotebookLM:
+&gt; 1. 核心论点与 3-5 条关键结论
+&gt; 2. 结构化内容拆解与事实框架
+&gt; 3. 评论区观众反馈与补充观点
+&gt; 4. 可执行的下一步研究问题
+
+## 视频信息 + 干净字幕全文 + 高赞评论精选</pre>
+              </div>
+            </div>
+            <div class="demo-footer">
+              <span class="demo-btn primary">复制完整研究包</span>
+              <span class="demo-btn">下载 .md</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心场景 -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">专为 AI 学习与内容研究设计</span>
+          <h2 class="section-title">一条 YouTube 长视频，3 秒变成可分析的<span class="nowrap">结构化素材</span></h2>
+          <p class="section-desc">不用切第三方下载站，不用手动清理满屏时间戳，也不用一条条翻几千条水军评论。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">01</span>
+            <h3>YouTube 字幕提取与清洗</h3>
+            <p>支持人工字幕与自动生成字幕，智能合并断行成为自然段落。可自由开关 <code>[mm:ss]</code> 时间戳，一键复制或导出 <code>.txt</code> 纯文本。</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">02</span>
+            <h3>YouTube 评论导出 CSV / MD</h3>
+            <p>本地采集中随时点击「停止并保留」不丢数据。Pro 版支持不限条数采集、按最低点赞筛选、去重并过滤垃圾链接，导出 Excel 兼容的 UTF-8 BOM <code>.csv</code> 与 <code>.md</code>。</p>
+          </article>
+
+          <article class="card">
+            <span class="step-num">03</span>
+            <h3>一键喂给 ChatGPT / Gemini / NotebookLM</h3>
+            <p>自动把视频标题、频道元信息、干净字幕全文与高赞观众评论拼接为带分析提示词头的结构化 Markdown，直接粘贴对话或作为 NotebookLM 资料源上传。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实拍界面 -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">扩展真实界面</span>
+          <h2 class="section-title">轻量浮窗直接嵌入 YouTube，不破坏原生排版</h2>
+          <p class="section-desc">采用 Shadow DOM 隔离样式，自动跟随 YouTube 深色 / 浅色主题切换。</p>
+        </div>
+
+        <div class="grid-2">
+          <figure class="shot-card" style="margin:0;">
+            <div class="shot-frame">
+              <img src="/assets/02-transcript.webp" width="1280" height="800" loading="lazy" alt="CleanScript 干净字幕标签页实拍：支持语言轨切换、时间戳开关、段落词数统计与一键下载 .txt" />
+            </div>
+            <figcaption class="shot-body">
+              <div class="shot-meta">
+                <h3>干净字幕清洗与 .txt 导出</h3>
+                <span class="plan-badge free">免费版</span>
+              </div>
+              <p>告别零碎换行与重复断句，一秒切换是否保留 <code>[mm:ss]</code> 时间戳。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin:0;">
+            <div class="shot-frame">
+              <img src="/assets/03-comments.webp" width="1280" height="800" loading="lazy" alt="CleanScript 评论采集标签页实拍：展示最低点赞筛选、自动去重过滤垃圾链接以及 CSV 与 MD 导出按钮" />
+            </div>
+            <figcaption class="shot-body">
+              <div class="shot-meta">
+                <h3>高赞评论筛选与 CSV / MD 导出</h3>
+                <span class="plan-badge pro">免费 + Pro</span>
+              </div>
+              <p>免费抓取 30 条热门评论，Pro 解除上限并支持按点赞过滤、去重防垃圾链接与 CSV/MD 下载。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin:0;">
+            <div class="shot-frame">
+              <img src="/assets/04-research-pack.webp" width="1280" height="800" loading="lazy" alt="CleanScript AI 研究包标签页实拍：展示可直接粘贴进 ChatGPT、Gemini 与 NotebookLM 的结构化 Markdown 预览" />
+            </div>
+            <figcaption class="shot-body">
+              <div class="shot-meta">
+                <h3>结构化 AI 研究包 (.md)</h3>
+                <span class="plan-badge pro">Pro</span>
+              </div>
+              <p>一键把字幕与高赞评论整合成单份 Markdown，直接投喂 ChatGPT、Gemini、Claude 或 NotebookLM。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin:0;">
+            <div class="shot-frame">
+              <img src="/assets/01-hero.webp" width="1280" height="800" loading="lazy" alt="CleanScript 功能总览图：干净字幕、高赞评论筛选导出与 AI 研究包" />
+            </div>
+            <figcaption class="shot-body">
+              <div class="shot-meta">
+                <h3>100% 本地运行 · 五语界面</h3>
+                <span class="pill pill-accent" style="padding:2px 8px;font-size:11px;">零隐私收集</span>
+              </div>
+              <p>仅申请 <code>storage</code> 与 <code>youtube.com</code> 最小权限，所有处理均在本地浏览器内完成。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 免费 vs Pro -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">版本对比</span>
+          <h2 class="section-title">免费版够用，Pro 版一次买断无订阅</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="plan-header">
+              <h3>CleanScript 免费版</h3>
+              <span class="plan-badge free">免费</span>
+            </div>
+            <p class="plan-tagline">日常看视频提字幕、做笔记与少量评论收集完全免费。</p>
+            <div class="plan-divider"></div>
+            <ul class="card-list">
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>完整 YouTube 干净字幕提取（人工与自动字幕）</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>自动合并段落 + 可选保留 <code>[mm:ss]</code> 时间戳</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>一键复制纯文本与下载 <code>.txt</code></span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>单视频本地抓取并复制最多 30 条热门评论</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>AI 研究包前 20% 结构预览</span></li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">免费安装 Chrome 版</a>
+              <a class="plan-alt-link" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">也支持 Microsoft Edge 商店 →</a>
+            </div>
+          </article>
+
+          <article class="card card-accent">
+            <div class="plan-header">
+              <h3>CleanScript Pro</h3>
+              <span class="plan-badge pro">一次买断 · 本地激活</span>
+            </div>
+            <p class="plan-tagline">支持 Chrome 与 Edge 本地激活 — 适合自媒体选题、市场调研与高频 AI 深度学习。</p>
+            <div class="plan-divider"></div>
+            <ul class="card-list">
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>包含免费版全部功能</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>单视频无限抓取评论</strong>，支持随时「停止并保留」</span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>按最低点赞筛选</strong> + <strong>自动去重并过滤垃圾链接</strong></span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>导出 <code>.csv</code>（UTF-8 BOM，Excel 不乱码）与 <code>.md</code></span></li>
+              <li><span class="check-icon" aria-hidden="true">✓</span><span>一键复制与下载完整 <strong>AI 研究包（.md）</strong></span></li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">获取 CleanScript（Chrome）</a>
+              <a class="plan-alt-link" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">前往 Microsoft Edge 商店 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 隐私声明 -->
+    <section class="section">
+      <div class="container">
+        <div class="privacy-box">
+          <div>
+            <span class="pill pill-accent" style="margin-bottom:10px;">隐私优先</span>
+            <h2>零后端服务器 · 零统计追踪 · 无需账号登录</h2>
+            <p>你的观看记录、提取出的字幕与导出的评论数据始终只保存在你的电脑本地，绝不上传至任何第三方服务器。</p>
+          </div>
+          <a class="btn btn-secondary" href="/privacy.html">查看隐私政策 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">常见问题</span>
+          <h2 class="section-title">安装与使用说明</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>如何把 YouTube 长视频字幕和评论一键喂给 ChatGPT、Gemini 或 NotebookLM？</summary>
+            <div class="faq-answer">
+              <p>安装 CleanScript 后，打开任意 YouTube 视频页按 <kbd>Alt + S</kbd> 呼出面板：免费版可直接复制或下载清洗后的纯文本字幕（<code>.txt</code>）；Pro 版可在「AI 研究包」标签页一键复制或下载结构化 Markdown（含分析提示词头、视频元信息、干净字幕与高赞评论），直接粘贴或上传至 ChatGPT、Gemini、Claude 或 NotebookLM。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>导出 YouTube 评论为 CSV 时，用 Excel 打开会中文乱码吗？</summary>
+            <div class="faq-answer">
+              <p>不会。CleanScript Pro 导出的 <code>.csv</code> 文件自带 UTF-8 BOM 编码，使用 Windows 或 macOS 的 Microsoft Excel、WPS 与 Google Sheets 打开都能正常显示中文、日文、韩文与英文评论。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>CleanScript 会上传我的浏览记录或需要注册登录吗？</summary>
+            <div class="faq-answer">
+              <p>完全不会。CleanScript 100% 在浏览器本地运行，没有后端服务器、没有统计追踪代码、不需要注册或登录任何账号，所有字幕清洗与评论导出都在你的本机完成。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>免费版和 Pro 版有什么区别？Pro 是订阅制吗？</summary>
+            <div class="faq-answer">
+              <p>免费版永久免费，包含完整干净字幕提取（支持人工与自动字幕、开关 <code>[mm:ss]</code> 时间戳、复制与下载 <code>.txt</code>）、单视频最多 30 条热门评论采集，以及 20% AI 研究包结构预览。Pro 为一次性买断，无月费订阅，解锁单视频无限评论采集、最低点赞筛选、自动去重与过滤垃圾链接、导出 CSV / Markdown 及完整 AI 研究包。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>立即安装 CleanScript（v1.0.0）</h2>
+            <p>免费使用完整字幕提取与 30 条热门评论采集，在 YouTube 视频页按 <kbd>Alt + S</kbd> 即可呼出。</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">安装 Chrome 版</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">安装 Edge 版</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/zh/youtube-subtitle-ai/">
+            <img class="brand-icon" src="/assets/icon128.png" width="28" height="28" alt="CleanScript 图标" />
+            <span class="brand-name">CleanScript</span>
+          </a>
+          <p class="footer-brand-desc">100% 纯本地 YouTube 字幕提取、评论导出 CSV 与 AI 研究包扩展。由 NeatBoxLabs 打造。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>安装与支持</h4>
+          <ul>
+            <li><a href="https://chromewebstore.google.com/detail/cleanscript/nbgphmelmbcillbhfmeodliiaoekehoc" target="_blank" rel="noopener noreferrer">Chrome 应用商店</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/cleanscript/fekbjhiifmgboocldbpinncngfdbmmje" target="_blank" rel="noopener noreferrer">Microsoft Edge 商店</a></li>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>语言与页面</h4>
+          <ul>
+            <li><a href="/">English Home</a></li>
+            <li><a href="/zh-tw/youtube-subtitle-ai/">繁體中文</a></li>
+            <li><a href="/ja/youtube-transcript-ai/">日本語</a></li>
+            <li><a href="/ko/youtube-transcript-ai/">한국어</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>NeatBoxLabs</h4>
+          <ul>
+            <li><a href="https://neatboxlabs.com/" target="_blank" rel="noopener noreferrer">NeatBoxLabs 官网</a></li>
+            <li><a href="https://quickblur.neatboxlabs.com/" target="_blank" rel="noopener noreferrer">QuickBlur — 网页截图打码隐私工具</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; NeatBoxLabs · CleanScript v1.0.0。独立效率工具，与 YouTube 或 Google LLC 无关联。</span>
+        <span>YouTube 快捷键 <kbd>Alt + S</kbd> · <a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
