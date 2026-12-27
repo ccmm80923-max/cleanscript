@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — CleanScript by NeatBoxLabs</title>
-  <meta name="description" content="Privacy Policy for CleanScript by NeatBoxLabs. CleanScript runs 100% locally inside your browser with zero backend servers, zero tracking, and zero data collection." />
+  <meta name="description" content="Privacy Policy for CleanScript by NeatBoxLabs. Transcript cleaning, comment filtering, and export generation run locally inside your browser, with optional Creem Pro license verification." />
   <link rel="canonical" href="https://cleanscript.neatboxlabs.com/privacy.html" />
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png" />
   <link rel="apple-touch-icon" href="/assets/icon128.png" />
@@ -52,29 +52,31 @@
       <article class="policy-card">
         <span class="pill pill-accent">NeatBoxLabs · Privacy First</span>
         <h1>Privacy Policy for CleanScript</h1>
-        <p class="meta"><strong>Effective Date:</strong> December 2026 &nbsp;·&nbsp; <strong>Developer:</strong> NeatBoxLabs</p>
+        <p class="meta"><strong>Last Updated:</strong> December 28, 2026 &nbsp;·&nbsp; <strong>Developer:</strong> NeatBoxLabs</p>
 
         <div class="policy-highlight">
-          <strong>Short Version:</strong> CleanScript runs <strong>100% locally inside your browser</strong>.
-          We do not operate any backend servers, do not require an account or login, do not run analytics or telemetry,
-          and do not collect, transmit, or sell any personal or browsing data.
+          <strong>Short Version:</strong> CleanScript extracts transcripts, filters comments, and generates exports
+          <strong>locally inside your browser</strong> with no account or login required. Watched videos, transcripts,
+          and comments are never uploaded. Optional Pro license key verification contacts Creem
+          (<code>https://api.creem.io/</code>) only when you actively activate a Pro license key.
         </div>
 
-        <h2>1. Zero Data Collection</h2>
+        <h2>1. Data Handling &amp; Privacy</h2>
         <p>
-          CleanScript does <strong>not</strong> collect, log, transmit, share, or sell any user information. Specifically:
+          CleanScript is built with a local-first architecture and does <strong>not</strong> collect, log, transmit,
+          share, or sell your browsing or content data. Specifically:
         </p>
         <ul>
-          <li>No personal information (name, email address, account credentials, or IP address) is collected.</li>
-          <li>No browsing history, watched video URLs, extracted transcripts, or collected comments ever leave your device.</li>
+          <li>No account, registration, or sign-in is required to use CleanScript.</li>
+          <li>Watched YouTube URLs, extracted transcripts, collected comments, and exported files never leave your device.</li>
           <li>No third-party analytics, crash reporters, advertising SDKs, or tracking pixels are included in the extension.</li>
         </ul>
 
-        <h2>2. 100% Local Processing</h2>
+        <h2>2. Local Processing</h2>
         <p>
-          All CleanScript features — including reading YouTube caption tracks, merging paragraphs, collecting comments on the
-          currently open YouTube watch page, filtering comments, and generating Markdown/CSV/TXT exports — execute strictly
-          within your local browser environment. Any file you export is generated locally in memory and saved directly to your computer.
+          All core CleanScript features — including reading YouTube caption tracks, merging paragraphs, collecting comments on the
+          currently open YouTube watch page, filtering comments, and generating Markdown/CSV/TXT exports — execute locally
+          within your browser environment. Any file you export is generated locally in memory and saved directly to your computer.
         </p>
 
         <h2>3. Local Browser Storage</h2>
@@ -90,26 +92,40 @@
           This data stays exclusively on your device and can be cleared at any time by removing the extension or clearing extension storage.
         </p>
 
-        <h2>4. Minimal Permissions Justification</h2>
-        <p>CleanScript follows the principle of least privilege and requests only two permissions:</p>
+        <h2>4. Optional Pro License Key Verification (Creem)</h2>
+        <p>
+          Using CleanScript Free requires no account and makes no license verification requests. If you choose to purchase
+          CleanScript Pro and actively enter a Pro license key to activate Pro features, license verification may send
+          your license key to our payment and licensing provider, <strong>Creem</strong> (<code>https://api.creem.io/</code>),
+          solely to validate the license key. CleanScript never transmits watched YouTube URLs, transcripts, comments, or
+          browsing history during license verification.
+        </p>
+
+        <h2>5. Minimal Permissions Justification</h2>
+        <p>CleanScript follows the principle of least privilege and requests minimal browser permissions:</p>
         <ul>
           <li><code>storage</code> — Used only to persist your UI preferences and local Pro activation state.</li>
           <li><code>https://www.youtube.com/*</code> — Used solely to render the CleanScript panel on YouTube watch pages and read captions/comments from the YouTube page you are actively viewing.</li>
         </ul>
 
-        <h2>5. External Links</h2>
+        <h2>6. Embedded Demo Video &amp; External Links (Website)</h2>
         <p>
-          If you choose to click the optional "Upgrade to Pro" button, your browser will open our product checkout page
-          in a new tab. That action is completely user-initiated and governed by the privacy policy of the checkout provider.
+          The product demo video on <code>cleanscript.neatboxlabs.com</code> uses click-to-load with YouTube Privacy-Enhanced
+          Mode (<code>https://www.youtube-nocookie.com</code>). A local preview image is displayed initially, and the YouTube
+          player is loaded only after you actively click play.
+        </p>
+        <p>
+          If you choose to click an optional "Upgrade to Pro" or store link, your browser opens the external checkout or
+          extension store page in a new tab, governed by that provider's privacy policy.
         </p>
 
-        <h2>6. Changes to This Policy</h2>
+        <h2>7. Changes to This Policy</h2>
         <p>
-          If we make material changes to this Privacy Policy in a future release, we will update the effective date at the top
+          If we make material changes to this Privacy Policy in a future release, we will update the date at the top
           of this page before publishing the update to the Chrome Web Store or Microsoft Edge Add-ons store.
         </p>
 
-        <h2>7. Contact Us</h2>
+        <h2>8. Contact Us</h2>
         <p>
           If you have any questions about this Privacy Policy or CleanScript, please contact NeatBoxLabs at
           <a href="mailto:support@neatboxlabs.com">support@neatboxlabs.com</a>.

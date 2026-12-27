@@ -89,11 +89,32 @@
     });
   }
 
+  function initVideoFacades() {
+    var facades = Array.prototype.slice.call(document.querySelectorAll('[data-yt-facade]'));
+    facades.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var videoId = btn.getAttribute('data-yt-facade');
+        var title = btn.getAttribute('data-yt-title') || 'CleanScript Official Demo Video';
+        var stage = btn.closest('[data-yt-stage]');
+        if (!videoId || !stage) return;
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        stage.innerHTML = '';
+        stage.appendChild(iframe);
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var panels = document.querySelectorAll('[data-demo-panel]');
     for (var i = 0; i < panels.length; i++) {
       initDemoPanel(panels[i]);
     }
     initLangMenus();
+    initVideoFacades();
   });
 })();
